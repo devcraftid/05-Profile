@@ -1,0 +1,10 @@
+# Environment variables (never commit .env)
+.env
+.env.local
+.env.*.local
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/

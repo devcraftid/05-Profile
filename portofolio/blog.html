@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catatan &amp; Artikel — Fadel Ripai</title>
+  <meta name="description" content="Catatan teknis Fadel Ripai seputar PHP, MySQL, ESP8266, RFID, dan simulasi jaringan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="blog.css" />
+  <link rel="stylesheet" href="RibbonTrail.css" />
+</head>
+<body>
+  <!-- Blog 5 Reading Progress Bar -->
+  <div class="blog-progress-bar" aria-hidden="true">
+    <div class="blog-progress-fill" id="blogProgressFill"></div>
+  </div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar-wrapper is-condensed" id="navbarWrapper">
+    <nav class="navbar" aria-label="Navigasi Utama">
+      <a href="index.html" class="nav-brand magnetic" data-strength="20">
+        <span class="brand-dot"></span>
+        <span>fadel.dev</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <span class="nav-spy-pill" id="navSpyPill" aria-hidden="true"></span>
+        <li><a href="profile.html" class="nav-link">Profil</a></li>
+        <li><a href="blog.html" class="nav-link active">Catatan</a></li>
+        <li><a href="index.html#skills" class="nav-link">Keahlian</a></li>
+        <li><a href="index.html#contact" class="nav-link">Kontak</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle magnetic" id="themeToggle" type="button" aria-label="Ubah tema gelap/terang" data-strength="18">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a href="index.html" class="btn-pill-sm magnetic" data-strength="20">
+          <span>Beranda</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="blog-main">
+    <div class="container blog-container">
+      <!-- Topic Switcher -->
+      <div class="blog-topics" role="tablist" aria-label="Pilih topik catatan">
+        <button type="button" class="p2-tab active" data-blog-topic="mysql">01. PHP &amp; MySQL</button>
+        <button type="button" class="p2-tab" data-blog-topic="esp8266">02. ESP8266 &amp; RFID</button>
+        <button type="button" class="p2-tab" data-blog-topic="jaringan">03. Jaringan &amp; Captive Portal</button>
+      </div>
+
+      <!-- Article Header -->
+      <article class="blog-article" id="blogArticle">
+        <header class="blog-header">
+          <div class="blog-meta-row">
+            <span class="section-eyebrow" id="blogCategory">WEB &amp; DATABASE</span>
+            <span class="blog-read-stat" id="blogReadStat">0% dibaca • 3 menit baca</span>
+          </div>
+          <h1 class="blog-title" id="blogTitle">Pengelolaan Database MySQL dengan PHP</h1>
+          <div class="blog-author-row">
+            <img src="assets/avatar.jpg" alt="Fadel Ripai" class="blog-author-img" />
+            <div>
+              <strong>Fadel Ripai</strong>
+              <span>Catatan Teknis</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="blog-content" id="blogContent"></div>
+      </article>
+
+      <div class="blog-footer-nav">
+        <a href="index.html#newsletter" class="btn-secondary">← Kembali ke Beranda</a>
+        <a href="index.html#contact" class="btn-primary">Diskusi Topik Ini</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="RibbonTrail.js"></script>
+  <script src="blog.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

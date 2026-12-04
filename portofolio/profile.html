@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Tim &amp; Kolaborator — Fadel Ripai</title>
+  <meta name="description" content="Profil Fadel Ripai, Yumaarya Sutaanjali, dan Tiyas Anggara Putra." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="Lightspeed.css" />
+  <link rel="stylesheet" href="RibbonTrail.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar-wrapper is-condensed" id="navbarWrapper">
+    <nav class="navbar" aria-label="Navigasi Utama">
+      <a href="index.html" class="nav-brand magnetic" data-strength="20">
+        <span class="brand-dot"></span>
+        <span>fadel.dev</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <span class="nav-spy-pill" id="navSpyPill" aria-hidden="true"></span>
+        <li><a href="profile.html" class="nav-link active">Profil</a></li>
+        <li><a href="blog.html" class="nav-link">Catatan</a></li>
+        <li><a href="index.html#skills" class="nav-link">Keahlian</a></li>
+        <li><a href="index.html#contact" class="nav-link">Kontak</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle magnetic" id="themeToggle" type="button" aria-label="Ubah tema gelap/terang" data-strength="18">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a href="index.html" class="btn-pill-sm magnetic" data-strength="20">
+          <span>Beranda</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="profile-page-main">
+    <div id="heroLightspeed" class="lightspeed-container" aria-hidden="true"></div>
+
+    <section class="section" style="padding-top: 132px; min-height: calc(100vh - 60px); position: relative; z-index: 1;">
+      <div class="container">
+        <div class="section-header reveal-hero" style="--delay: 0.05s">
+          <div>
+            <span class="section-eyebrow">PROFIL &amp; KOLABORATOR</span>
+            <h1 class="section-title">3 Profil Aktif</h1>
+          </div>
+          <a href="index.html" class="btn-secondary magnetic" data-strength="16">← Kembali ke Beranda</a>
+        </div>
+
+        <!-- 3-Profile Switcher Cards -->
+        <div class="p3-switcher reveal-hero" style="--delay: 0.14s" role="tablist" aria-label="Pilih profil">
+          <button type="button" class="p3-pill spotlight-card active" data-member="fadel" role="tab" aria-selected="true">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <img src="assets/avatar.jpg" alt="Fadel Ripai" class="p3-pill-img" />
+            <div class="p3-pill-meta">
+              <strong>Fadel Ripai</strong>
+              <span>Web, Database &amp; IoT</span>
+            </div>
+          </button>
+
+          <button type="button" class="p3-pill spotlight-card" data-member="yuma" role="tab" aria-selected="false">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <span class="p3-pill-init p3-init-yuma">YS</span>
+            <div class="p3-pill-meta">
+              <strong>Yumaarya Sutaanjali</strong>
+              <span>Kolaborator</span>
+            </div>
+          </button>
+
+          <button type="button" class="p3-pill spotlight-card" data-member="tiyas" role="tab" aria-selected="false">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <span class="p3-pill-init p3-init-tiyas">TA</span>
+            <div class="p3-pill-meta">
+              <strong>Tiyas Anggara Putra</strong>
+              <span>Kolaborator</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Profile 2: Tabbed Profile Card with 3D Tilt & Spotlight -->
+        <div class="profile-2-card spotlight-card tilt-card reveal-hero" id="profile2Card" style="--delay: 0.22s">
+          <div class="card-spotlight" aria-hidden="true"></div>
+
+          <div class="p2-header">
+            <div class="p2-identity">
+              <div id="p2AvatarWrap" class="p2-avatar-wrap">
+                <img src="assets/avatar.jpg" alt="Foto profil Fadel Ripai" class="p2-avatar" />
+              </div>
+              <div>
+                <h2 class="p2-name" id="p2Name">Fadel Ripai</h2>
+                <p class="p2-role" id="p2Role">Web, Database &amp; Eksplorasi IoT</p>
+                <span class="p2-email" id="p2Email">fadelripai@gmail.com</span>
+              </div>
+            </div>
+            <div class="p2-actions">
+              <button type="button" class="btn-secondary magnetic copy-email-btn" id="p2CopyBtn" data-email="fadelripai@gmail.com" data-strength="16">
+                <span>Salin Email</span>
+              </button>
+              <a href="index.html#contact" class="btn-primary magnetic" data-strength="16">
+                <span>Hubungi</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="p2-tabs" role="tablist" aria-label="Tab profil">
+            <button type="button" class="p2-tab active" data-p2-tab="ringkasan" role="tab" aria-selected="true">Ringkasan</button>
+            <button type="button" class="p2-tab" data-p2-tab="keahlian" role="tab" aria-selected="false">Bahasa &amp; Software</button>
+            <button type="button" class="p2-tab" data-p2-tab="perangkat" role="tab" aria-selected="false">Perangkat &amp; Tautan</button>
+          </div>
+
+          <div class="p2-panels" id="p2Panels">
+            <div class="p2-panel active" data-p2-panel="ringkasan">
+              <p class="p2-bio" id="p2Bio"></p>
+              <div class="p2-meta-grid" id="p2MetaGrid"></div>
+            </div>
+
+            <div class="p2-panel" data-p2-panel="keahlian">
+              <div class="tool-chips" id="p2SkillsChips"></div>
+            </div>
+
+            <div class="p2-panel" data-p2-panel="perangkat">
+              <div class="tool-chips" id="p2DeviceChips" style="margin-bottom: 18px;"></div>
+              <div class="p2-links-row" id="p2LinksRow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastMessage">Email berhasil disalin!</span>
+  </div>
+
+  <script src="Lightspeed.js"></script>
+  <script src="RibbonTrail.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

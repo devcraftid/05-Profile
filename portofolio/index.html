@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fadel Ripai — Portofolio Web, Database &amp; IoT</title>
+  <meta name="description" content="Portofolio Fadel Ripai: pengembangan web (PHP, HTML, CSS, JavaScript, MySQL), mikrokontroler ESP8266/RFID, dan jaringan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="BellToggle.css" />
+  <link rel="stylesheet" href="LogoLoop.css" />
+  <link rel="stylesheet" href="LaserFlow.css" />
+  <link rel="stylesheet" href="RibbonTrail.css" />
+  <link rel="stylesheet" href="Lightspeed.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient Background Glow -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation 17: Condensing Bar with Scroll-Spy Pill -->
+  <header class="navbar-wrapper" id="navbarWrapper">
+    <nav class="navbar" aria-label="Navigasi Utama">
+      <a href="#hero" class="nav-brand magnetic" data-strength="20">
+        <span class="brand-dot"></span>
+        <span>fadel.dev</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <span class="nav-spy-pill" id="navSpyPill" aria-hidden="true"></span>
+        <li><a href="profile.html" class="nav-link">Profil</a></li>
+        <li><a href="blog.html" class="nav-link">Catatan</a></li>
+        <li><a href="#skills" class="nav-link active" data-section="skills">Keahlian</a></li>
+        <li><a href="#workflow" class="nav-link" data-section="workflow">Alur Kerja</a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience">Bidang</a></li>
+        <li><a href="#testimonials" class="nav-link" data-section="testimonials">Ulasan</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Kontak</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle magnetic" id="themeToggle" type="button" aria-label="Ubah tema gelap/terang" data-strength="18">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a href="admin.html" class="btn-auth-nav magnetic" id="adminNavLink" data-strength="16" hidden>Admin</a>
+        <button type="button" class="btn-auth-nav magnetic" id="authOpenBtn" data-strength="16">
+          <span>Masuk</span>
+        </button>
+        <a href="#contact" class="btn-pill-sm magnetic" data-strength="20">
+          <span>Hubungi Saya</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 17L17 7M7 7h10v10"></path>
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Navigation 4 (Mobile Only): Side Dock with Scaling -->
+  <aside class="mobile-side-dock" id="mobileSideDock" aria-label="Navigasi Cepat Mobile">
+    <a href="#hero" class="dock-item active" data-dock-target="hero" aria-label="Beranda">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="dock-tip">Beranda</span>
+    </a>
+    <a href="profile.html" class="dock-item" aria-label="Profil">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="dock-tip">Profil</span>
+    </a>
+    <a href="blog.html" class="dock-item" aria-label="Catatan">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span class="dock-tip">Catatan</span>
+    </a>
+    <a href="#skills" class="dock-item" data-dock-target="skills" aria-label="Keahlian">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      <span class="dock-tip">Keahlian</span>
+    </a>
+    <a href="#gallery" class="dock-item" data-dock-target="gallery" aria-label="Galeri">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+      <span class="dock-tip">Galeri</span>
+    </a>
+    <a href="#contact" class="dock-item" data-dock-target="contact" aria-label="Kontak">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      <span class="dock-tip">Kontak</span>
+    </a>
+  </aside>
+
+  <main>
+    <!-- Hero Section (Split Hero 52) -->
+    <section class="hero section" id="hero">
+      <div id="heroLightspeed" class="lightspeed-container" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-split">
+          <div class="hero-left">
+            <div class="hero-profile reveal-hero" style="--delay: 0.05s">
+              <a href="profile.html" class="avatar-frame magnetic" data-strength="15" aria-label="Buka halaman profil Fadel Ripai" title="Lihat halaman profil">
+                <img src="assets/avatar.jpg" alt="Foto profil Fadel Ripai" class="avatar-img" />
+              </a>
+              <div class="hero-badge">
+                <span class="pulse-dot"></span>
+                <span>Terbuka untuk diskusi dan kolaborasi</span>
+              </div>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="line-wrap"><span class="reveal-hero" style="--delay: 0.12s">Pengembangan Web,</span></span>
+              <span class="line-wrap"><span class="reveal-hero gradient-text" style="--delay: 0.22s">Database,</span></span>
+              <span class="line-wrap"><span class="reveal-hero" style="--delay: 0.32s">&amp; Eksplorasi IoT.</span></span>
+            </h1>
+
+            <p class="hero-subtitle reveal-hero" style="--delay: 0.42s">
+              Saya <strong>Fadel Ripai</strong>. Berfokus pada pembuatan website menggunakan PHP, HTML, CSS,
+              JavaScript, dan MySQL, serta eksplorasi mikrokontroler ESP8266, RFID, dan jaringan.
+            </p>
+
+            <div class="hero-cta reveal-hero" style="--delay: 0.52s">
+              <a href="#skills" class="btn-primary magnetic" data-strength="25">
+                <span>Lihat Keahlian</span>
+                <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+              </a>
+              <button type="button" class="btn-secondary magnetic copy-email-btn" data-email="fadelripai@gmail.com" data-strength="20">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span>fadelripai@gmail.com</span>
+              </button>
+              <span id="heroBellToggle" class="magnetic" data-strength="18"></span>
+            </div>
+          </div>
+
+          <!-- Right: 3D Depth-Streaming Cards Stage -->
+          <div class="hero-stream-stage reveal-hero" id="heroStreamStage" style="--delay: 0.35s" aria-hidden="true"></div>
+        </div>
+
+        <!-- Interactive LogoLoop (Real Stack) -->
+        <div id="heroLogoLoop" class="reveal-hero" style="--delay: 0.65s"></div>
+      </div>
+    </section>
+
+    <!-- About 10: Portrait Collage around Brand Statement -->
+    <section class="section about-10-section" id="about">
+      <div class="container">
+        <div class="about-10-stage reveal-on-scroll">
+          <div class="about-10-collage" aria-hidden="true">
+            <div class="a10-tile a10-tl spotlight-card">
+              <div class="card-spotlight"></div>
+              <img src="assets/avatar.jpg" alt="Fadel Ripai" class="a10-photo" />
+            </div>
+
+            <div class="a10-tile a10-tr spotlight-card">
+              <div class="card-spotlight"></div>
+              <span class="a10-tag">Web &amp; DB</span>
+              <code class="a10-code">PHP • HTML • CSS<br />JS • MySQL</code>
+            </div>
+
+            <div class="a10-tile a10-bl spotlight-card">
+              <div class="card-spotlight"></div>
+              <span class="a10-tag">IoT</span>
+              <code class="a10-code">ESP8266 • RFID<br />C/C++ Arduino</code>
+            </div>
+
+            <div class="a10-tile a10-br spotlight-card">
+              <div class="card-spotlight"></div>
+              <span class="a10-tag">Jaringan</span>
+              <code class="a10-code">Packet Tracer<br />WiFi • Router ZTE</code>
+            </div>
+          </div>
+
+          <div class="about-10-center">
+            <span class="section-eyebrow">TENTANG</span>
+            <h2 class="about-10-statement">
+              Membangun antarmuka web yang rapi, pengelolaan database yang terstruktur, serta eksplorasi perangkat IoT dan jaringan.
+            </h2>
+            <a href="profile.html" class="btn-secondary magnetic" data-strength="18">
+              <span>Lihat Profil Lengkap →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Skills, Software & Hardware Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div>
+            <span class="section-eyebrow">01 / KEAHLIAN &amp; ALAT</span>
+            <h2 class="section-title">Bahasa, Software &amp; Perangkat</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <!-- 1. Bahasa pemrograman dan teknologi -->
+          <div class="skill-group-card spotlight-card reveal-on-scroll">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="skill-group-header">
+              <span class="skill-index">01</span>
+              <h3>Bahasa &amp; Teknologi</h3>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-row">
+                <span class="skill-name">PHP</span>
+                <span class="skill-use">Pemrograman web sisi server</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">HTML</span>
+                <span class="skill-use">Membuat struktur halaman website</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">CSS</span>
+                <span class="skill-use">Mengatur tampilan website</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">JavaScript</span>
+                <span class="skill-use">Membuat interaksi dan logika program</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">SQL / MySQL</span>
+                <span class="skill-use">Mengelola database</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">C/C++ (Arduino)</span>
+                <span class="skill-use">Pemrograman ESP8266 dan RFID</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 2. Software dan aplikasi -->
+          <div class="skill-group-card spotlight-card reveal-on-scroll">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="skill-group-header">
+              <span class="skill-index">02</span>
+              <h3>Software &amp; Aplikasi</h3>
+            </div>
+            <ul class="skill-list">
+              <li class="skill-row">
+                <span class="skill-name">Visual Studio Code</span>
+                <span class="skill-use">Menulis kode program</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">XAMPP</span>
+                <span class="skill-use">Web server lokal</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Arduino IDE</span>
+                <span class="skill-use">Pemrograman mikrokontroler</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">phpMyAdmin</span>
+                <span class="skill-use">Mengelola database MySQL</span>
+              </li>
+              <li class="skill-row">
+                <span class="skill-name">Cisco Packet Tracer</span>
+                <span class="skill-use">Simulasi jaringan dan IoT</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 3. Teknologi & perangkat yang pernah dipelajari -->
+          <div class="skill-group-card spotlight-card reveal-on-scroll">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="skill-group-header">
+              <span class="skill-index">03</span>
+              <h3>Perangkat &amp; Konsep</h3>
+            </div>
+            <p class="skill-intro">Teknologi dan perangkat yang digunakan:</p>
+            <div class="tool-chips">
+              <span class="tool-chip">ESP8266 / NodeMCU</span>
+              <span class="tool-chip">RFID Reader</span>
+              <span class="tool-chip">IoT (Internet of Things)</span>
+              <span class="tool-chip">WiFi &amp; Captive Portal</span>
+              <span class="tool-chip">Web Server</span>
+              <span class="tool-chip">Router ZTE</span>
+              <span class="tool-chip">Database MySQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features 18: Timed Workflow Tabs over Product Window -->
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div>
+            <span class="section-eyebrow">02 / ALUR KERJA</span>
+            <h2 class="section-title">Lingkungan &amp; Perangkat Kerja</h2>
+          </div>
+        </div>
+
+        <div class="workflow-stage reveal-on-scroll" id="workflowStage">
+          <div class="workflow-tabs" role="tablist" aria-label="Alur kerja dan perangkat">
+            <button type="button" class="workflow-tab active" data-tab="0" role="tab" aria-selected="true">
+              <span class="wf-tab-num">01</span>
+              <span class="wf-tab-text">
+                <strong>Penulisan Kode</strong>
+                <span>Visual Studio Code</span>
+              </span>
+              <span class="wf-tab-progress"><span></span></span>
+            </button>
+
+            <button type="button" class="workflow-tab" data-tab="1" role="tab" aria-selected="false">
+              <span class="wf-tab-num">02</span>
+              <span class="wf-tab-text">
+                <strong>Server &amp; Database</strong>
+                <span>XAMPP &amp; phpMyAdmin</span>
+              </span>
+              <span class="wf-tab-progress"><span></span></span>
+            </button>
+
+            <button type="button" class="workflow-tab" data-tab="2" role="tab" aria-selected="false">
+              <span class="wf-tab-num">03</span>
+              <span class="wf-tab-text">
+                <strong>Mikrokontroler IoT</strong>
+                <span>Arduino IDE • ESP8266</span>
+              </span>
+              <span class="wf-tab-progress"><span></span></span>
+            </button>
+
+            <button type="button" class="workflow-tab" data-tab="3" role="tab" aria-selected="false">
+              <span class="wf-tab-num">04</span>
+              <span class="wf-tab-text">
+                <strong>Simulasi Jaringan</strong>
+                <span>Cisco Packet Tracer</span>
+              </span>
+              <span class="wf-tab-progress"><span></span></span>
+            </button>
+          </div>
+
+          <div class="workflow-window">
+            <div class="wf-window-bar">
+              <div class="mock-dots"><span></span><span></span><span></span></div>
+              <div class="wf-window-title" id="wfWindowTitle">index.php — Visual Studio Code</div>
+              <div class="wf-window-badge" id="wfWindowBadge">PHP • HTML • CSS • JS</div>
+            </div>
+
+            <div class="wf-window-body">
+              <div class="wf-panel active" data-panel="0">
+                <pre class="wf-code"><code><span class="c-muted">// Struktur &amp; logika halaman web</span>
+<span class="c-accent">&lt;?php</span>
+  <span class="c-var">$judul</span> = <span class="c-str">"Portal Web"</span>;
+  <span class="c-fn">require</span> <span class="c-str">"koneksi.php"</span>;
+<span class="c-accent">?&gt;</span>
+<span class="c-tag">&lt;section</span> <span class="c-attr">class</span>=<span class="c-str">"card"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;h2&gt;</span>&lt;?= <span class="c-fn">htmlspecialchars</span>(<span class="c-var">$judul</span>) ?&gt;<span class="c-tag">&lt;/h2&gt;</span>
+<span class="c-tag">&lt;/section&gt;</span></code></pre>
+              </div>
+
+              <div class="wf-panel" data-panel="1">
+                <pre class="wf-code"><code><span class="c-muted">-- Pengelolaan database MySQL via phpMyAdmin</span>
+<span class="c-accent">CREATE TABLE</span> data_anggota (
+  id <span class="c-fn">INT AUTO_INCREMENT PRIMARY KEY</span>,
+  nama <span class="c-fn">VARCHAR</span>(<span class="c-str">100</span>) <span class="c-accent">NOT NULL</span>,
+  kode_kartu <span class="c-fn">VARCHAR</span>(<span class="c-str">32</span>)
+);
+<span class="c-muted">-- Web server lokal berjalan di XAMPP (Apache + MySQL)</span></code></pre>
+              </div>
+
+              <div class="wf-panel" data-panel="2">
+                <pre class="wf-code"><code><span class="c-muted">// Pemrograman ESP8266 &amp; RFID di Arduino IDE</span>
+<span class="c-accent">#include</span> <span class="c-str">&lt;ESP8266WiFi.h&gt;</span>
+<span class="c-accent">#include</span> <span class="c-str">&lt;MFRC522.h&gt;</span>
+
+<span class="c-fn">void</span> loop() {
+  <span class="c-accent">if</span> (rfid.PICC_IsNewCardPresent() &amp;&amp; rfid.PICC_ReadCardSerial()) {
+    Serial.println(<span class="c-str">"Kartu RFID terbaca"</span>);
+  }
+}</code></pre>
+              </div>
+
+              <div class="wf-panel" data-panel="3">
+                <pre class="wf-code"><code><span class="c-muted"># Topologi Jaringan &amp; Captive Portal</span>
+[Router ZTE / Gateway] ──&gt; [Access Point WiFi]
+                               │
+         ┌─────────────────────┴─────────────────────┐
+         ▼                                           ▼
+  [Web Server Lokal]                        [NodeMCU ESP8266]
+  <span class="c-str">192.168.1.10:80</span>                           <span class="c-str">DHCP Client</span></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery 8: Masonry with Filter Tabs, Animated Reflow & Hover Captions -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div>
+            <span class="section-eyebrow">GALERI</span>
+            <h2 class="section-title">Eksplorasi &amp; Dokumentasi</h2>
+          </div>
+          <div class="filter-tabs g8-tabs" role="tablist" aria-label="Filter galeri">
+            <button type="button" class="filter-tab active" data-g8-filter="all" role="tab" aria-selected="true">Semua</button>
+            <button type="button" class="filter-tab" data-g8-filter="web" role="tab" aria-selected="false">Web &amp; DB</button>
+            <button type="button" class="filter-tab" data-g8-filter="iot" role="tab" aria-selected="false">IoT</button>
+            <button type="button" class="filter-tab" data-g8-filter="jaringan" role="tab" aria-selected="false">Jaringan</button>
+            <button type="button" class="filter-tab" data-g8-filter="aktivitas" role="tab" aria-selected="false">Aktivitas</button>
+          </div>
+        </div>
+
+        <div class="g8-masonry reveal-on-scroll" id="gallery8Grid">
+          <div class="g8-empty" id="gallery8Empty">Memuat dokumentasi...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download 7: Mobile Showcase with Store-Style Action Badges -->
+    <section class="section download-7-section" id="mobile-preview">
+      <div class="container">
+        <div class="d7-grid reveal-on-scroll">
+          <div class="d7-content">
+            <span class="section-eyebrow">AKSES MOBILE</span>
+            <h2 class="d7-title">Tampilan Portofolio yang Nyaman di Ponsel.</h2>
+            <p class="d7-desc">
+              Seluruh halaman, galeri dokumentasi, ulasan pengunjung, hingga dashboard admin dirancang agar tetap ringan dan mudah digunakan dari layar ponsel maupun desktop.
+            </p>
+
+            <div class="d7-badges">
+              <a href="profile.html" class="d7-badge magnetic" data-strength="16">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                  <path d="M12 18h.01"></path>
+                </svg>
+                <span class="d7-badge-text">
+                  <small>Buka Halaman</small>
+                  <strong>Profil Lengkap</strong>
+                </span>
+              </a>
+
+              <a href="admin.html" class="d7-badge magnetic" data-strength="16">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="7" height="9" x="3" y="3" rx="1"></rect>
+                  <rect width="7" height="5" x="14" y="3" rx="1"></rect>
+                  <rect width="7" height="9" x="14" y="12" rx="1"></rect>
+                  <rect width="7" height="5" x="3" y="16" rx="1"></rect>
+                </svg>
+                <span class="d7-badge-text">
+                  <small>Kelola Konten</small>
+                  <strong>Admin Internal</strong>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="d7-mockup-wrap" aria-hidden="true">
+            <div class="d7-phone spotlight-card">
+              <div class="card-spotlight"></div>
+              <div class="d7-notch"></div>
+              <div class="d7-screen">
+                <div class="d7-screen-head">
+                  <img src="assets/avatar.jpg" alt="" class="d7-mini-avatar" />
+                  <div>
+                    <strong>Fadel Ripai</strong>
+                    <span>fadel.dev</span>
+                  </div>
+                </div>
+                <div class="d7-screen-pills">
+                  <span>PHP</span>
+                  <span>MySQL</span>
+                  <span>ESP8266</span>
+                  <span>RFID</span>
+                </div>
+                <div class="d7-screen-card">
+                  <small>Fokus</small>
+                  <strong>Web, Database &amp; IoT</strong>
+                </div>
+                <div class="d7-screen-card">
+                  <small>Kontak</small>
+                  <strong>fadelripai@gmail.com</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Focus Areas Section -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div>
+            <span class="section-eyebrow">03 / BIDANG</span>
+            <h2 class="section-title">Fokus Pengerjaan</h2>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal-on-scroll">
+            <div class="timeline-marker"></div>
+            <div class="timeline-period">Web &amp; Database</div>
+            <div class="timeline-body spotlight-card">
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="timeline-header">
+                <h3>Pengembangan Website &amp; Database</h3>
+                <span class="company-badge">PHP • MySQL • JS</span>
+              </div>
+              <p>Membangun website menggunakan PHP, HTML, CSS, JavaScript, serta pengelolaan database MySQL dengan XAMPP dan phpMyAdmin.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-on-scroll">
+            <div class="timeline-marker"></div>
+            <div class="timeline-period">IoT &amp; Jaringan</div>
+            <div class="timeline-body spotlight-card">
+              <div class="card-spotlight" aria-hidden="true"></div>
+              <div class="timeline-header">
+                <h3>Mikrokontroler &amp; Simulasi Jaringan</h3>
+                <span class="company-badge">ESP8266 • RFID • Cisco</span>
+              </div>
+              <p>Pemrograman C/C++ (Arduino IDE) untuk ESP8266 / NodeMCU dan RFID Reader, serta simulasi jaringan di Cisco Packet Tracer, WiFi Captive Portal, Web Server, dan Router ZTE.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team 4: Mosaic with One Open Collaboration Seat -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div>
+            <span class="section-eyebrow">KOLABORASI</span>
+            <h2 class="section-title">Peran &amp; Ruang Kolaborasi</h2>
+          </div>
+        </div>
+
+        <div class="team-4-mosaic reveal-on-scroll">
+          <a href="profile.html" class="t4-card t4-portrait spotlight-card">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <img src="assets/avatar.jpg" alt="Fadel Ripai" class="t4-img" />
+            <div class="t4-overlay">
+              <strong>Fadel Ripai</strong>
+              <span>Web, Database &amp; IoT</span>
+            </div>
+          </a>
+
+          <a href="profile.html?member=yuma" class="t4-card t4-portrait-tall spotlight-card">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="t4-avatar-visual v-yuma">
+              <span class="t4-initials">YS</span>
+            </div>
+            <div class="t4-overlay">
+              <strong>Yumaarya Sutaanjali</strong>
+              <span>Kolaborator</span>
+            </div>
+          </a>
+
+          <a href="profile.html?member=tiyas" class="t4-card t4-portrait-sm spotlight-card">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="t4-avatar-visual v-tiyas">
+              <span class="t4-initials">TA</span>
+            </div>
+            <div class="t4-overlay">
+              <strong>Tiyas Anggara Putra</strong>
+              <span>Kolaborator</span>
+            </div>
+          </a>
+
+          <a href="#contact" class="t4-card t4-open spotlight-card">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <span class="t4-plus" aria-hidden="true">+</span>
+            <strong>Ruang Terbuka</strong>
+            <span>Terbuka untuk kolaborasi bersama.</span>
+            <span class="t4-open-cta">Hubungi →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Proof 5 (Real Supabase Testimonials) -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div>
+            <span class="section-eyebrow">04 / ULASAN REAL</span>
+            <h2 class="section-title">Catatan &amp; Masukan Pengunjung</h2>
+          </div>
+          <span class="supabase-badge" id="supabaseStatusBadge">
+            <span class="pulse-dot"></span>
+            <span>Terbuka untuk Masukan</span>
+          </span>
+        </div>
+
+        <div class="social-proof-grid reveal-on-scroll">
+          <!-- Auto-cycling Testimonial Display -->
+          <div class="sp-card spotlight-card" id="spCard">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <div class="sp-quote-mark" aria-hidden="true">“</div>
+            <div class="sp-body" id="spBody">
+              <p class="sp-quote" id="spQuote">Memuat ulasan...</p>
+              <div class="sp-author">
+                <div class="sp-avatar-lg" id="spAvatarLg">
+                  <img src="assets/avatar.jpg" alt="Fadel Ripai" class="sp-avatar-img" />
+                </div>
+                <div>
+                  <div class="sp-name" id="spName">Fadel Ripai</div>
+                  <div class="sp-role" id="spRole">Menunggu masukan pertama</div>
+                </div>
+              </div>
+            </div>
+            <div class="sp-avatars-bar" id="spAvatarsBar" aria-label="Pilih ulasan"></div>
+          </div>
+
+          <!-- Real Submission Form -->
+          <form class="sp-form spotlight-card" id="testimonialForm" novalidate>
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <h3 class="sp-form-title">Tulis Masukan atau Ulasan</h3>
+            <p class="sp-form-desc">Bagikan masukan atau kesan Anda dan tampilkan di daftar ulasan.</p>
+
+            <div class="sp-field-row">
+              <div class="sp-field">
+                <label for="tfName">Nama</label>
+                <input type="text" id="tfName" placeholder="Nama Anda" required maxlength="60" />
+              </div>
+              <div class="sp-field">
+                <label for="tfRole">Peran / Hubungan</label>
+                <input type="text" id="tfRole" placeholder="Rekan / Pengunjung" maxlength="60" />
+              </div>
+            </div>
+
+            <div class="sp-field">
+              <label for="tfMessage">Pesan / Masukan</label>
+              <textarea id="tfMessage" rows="3" placeholder="Tulis pesan atau masukan jujur Anda..." required maxlength="320"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary magnetic" id="tfSubmitBtn" data-strength="20">
+              <span>Kirim Ulasan</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter 1: Signup beside Recent Notes -->
+    <section class="section" id="newsletter">
+      <div class="container">
+        <div class="nl-1-grid reveal-on-scroll">
+          <div class="nl-1-signup spotlight-card">
+            <div class="card-spotlight" aria-hidden="true"></div>
+            <span class="section-eyebrow">CATATAN &amp; PEMBARUAN</span>
+            <h2 class="nl-1-title">Ikuti Pembaruan</h2>
+            <p class="nl-1-desc">
+              Dapatkan ringkasan catatan seputar pengembangan web (PHP, HTML, CSS, JavaScript, MySQL) serta eksplorasi IoT dan jaringan.
+            </p>
+            <form class="nl-1-form" id="newsletter1Form" novalidate>
+              <label for="nl1Email" class="sr-only">Alamat email</label>
+              <input type="email" id="nl1Email" class="newsletter-input" placeholder="email@contoh.com" required autocomplete="email" />
+              <button type="submit" class="btn-primary magnetic" id="nl1SubmitBtn" data-strength="18">
+                <span>Langganan</span>
+              </button>
+            </form>
+          </div>
+
+          <div class="nl-1-issues" id="nl1IssuesList">
+            <div class="nl-1-issues-head">
+              <span>Catatan Terbaru</span>
+            </div>
+            <p class="empty-note">Memuat catatan...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ 10: FAQ Document with Scroll-Spy Topic Index -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div>
+            <span class="section-eyebrow">PERTANYAAN UMUM</span>
+            <h2 class="section-title">Informasi &amp; Tanya Jawab</h2>
+          </div>
+        </div>
+
+        <div class="faq-10-grid reveal-on-scroll">
+          <aside class="faq-10-sidebar" aria-label="Indeks topik FAQ">
+            <div class="faq-10-index" id="faqIndex">
+              <span class="faq-index-label">Daftar Topik</span>
+              <a href="#faq-bidang" class="faq-index-link active" data-faq-target="faq-bidang">01. Bidang &amp; Fokus</a>
+              <a href="#faq-teknologi" class="faq-index-link" data-faq-target="faq-teknologi">02. Teknologi &amp; Perangkat</a>
+              <a href="#faq-kolaborasi" class="faq-index-link" data-faq-target="faq-kolaborasi">03. Komunikasi &amp; Kolaborasi</a>
+            </div>
+          </aside>
+
+          <div class="faq-10-doc">
+            <div class="faq-group" id="faq-bidang">
+              <h3 class="faq-group-title">01. Bidang &amp; Fokus</h3>
+              <div class="faq-item is-open">
+                <button type="button" class="faq-trigger" aria-expanded="true">
+                  <span>Apa fokus utama yang dikerjakan saat ini?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Berfokus pada pembuatan website menggunakan PHP, HTML, CSS, JavaScript, dan database MySQL, serta eksplorasi mikrokontroler ESP8266, RFID, dan simulasi jaringan.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Apakah mengerjakan pengelolaan database juga?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Ya, pengelolaan database menggunakan SQL / MySQL dengan lingkungan server lokal XAMPP dan phpMyAdmin.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-group" id="faq-teknologi">
+              <h3 class="faq-group-title">02. Teknologi &amp; Perangkat</h3>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Software apa saja yang biasa digunakan?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Visual Studio Code untuk menulis kode, XAMPP dan phpMyAdmin untuk web server lokal serta database MySQL, Arduino IDE untuk pemrograman mikrokontroler, dan Cisco Packet Tracer untuk simulasi jaringan.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Perangkat keras dan konsep jaringan apa yang pernah dipelajari?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>ESP8266 / NodeMCU, modul RFID Reader (C/C++ Arduino), serta konsep IoT, WiFi dan Captive Portal, Web Server, dan Router ZTE.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-group" id="faq-kolaborasi">
+              <h3 class="faq-group-title">03. Komunikasi &amp; Kolaborasi</h3>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Bagaimana cara menghubungi untuk diskusi atau kerja sama?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Anda dapat mengirim pesan melalui formulir di bagian Kontak, mengirim email ke fadelripai@gmail.com, atau melalui tautan GitHub dan LinkedIn.</p>
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-trigger" aria-expanded="false">
+                  <span>Apakah terbuka untuk masukan atau diskusi teknis?</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Ya, silakan kirim pesan melalui form Kontak atau tinggalkan catatan langsung di bagian Ulasan.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA 4: Centered CTA with Scrolling Cards -->
+    <section class="section cta-4-section" aria-label="Ajakan Kolaborasi">
+      <div class="cta-4-marquee" aria-hidden="true">
+        <div class="cta-4-row row-left">
+          <div class="cta-4-group">
+            <span class="cta-4-card"><strong>PHP</strong><span>Server-Side Web</span></span>
+            <span class="cta-4-card"><strong>HTML &amp; CSS</strong><span>Struktur &amp; Tampilan</span></span>
+            <span class="cta-4-card"><strong>JavaScript</strong><span>Interaksi &amp; Logika</span></span>
+            <span class="cta-4-card"><strong>SQL / MySQL</strong><span>Manajemen Database</span></span>
+            <span class="cta-4-card"><strong>Visual Studio Code</strong><span>Code Editor</span></span>
+            <span class="cta-4-card"><strong>XAMPP &amp; phpMyAdmin</strong><span>Local Server &amp; DB</span></span>
+          </div>
+          <div class="cta-4-group">
+            <span class="cta-4-card"><strong>PHP</strong><span>Server-Side Web</span></span>
+            <span class="cta-4-card"><strong>HTML &amp; CSS</strong><span>Struktur &amp; Tampilan</span></span>
+            <span class="cta-4-card"><strong>JavaScript</strong><span>Interaksi &amp; Logika</span></span>
+            <span class="cta-4-card"><strong>SQL / MySQL</strong><span>Manajemen Database</span></span>
+            <span class="cta-4-card"><strong>Visual Studio Code</strong><span>Code Editor</span></span>
+            <span class="cta-4-card"><strong>XAMPP &amp; phpMyAdmin</strong><span>Local Server &amp; DB</span></span>
+          </div>
+        </div>
+
+        <div class="cta-4-row row-right">
+          <div class="cta-4-group">
+            <span class="cta-4-card"><strong>C/C++ (Arduino)</strong><span>Mikrokontroler</span></span>
+            <span class="cta-4-card"><strong>ESP8266 / NodeMCU</strong><span>IoT &amp; WiFi</span></span>
+            <span class="cta-4-card"><strong>RFID Reader</strong><span>Identifikasi Kartu</span></span>
+            <span class="cta-4-card"><strong>Cisco Packet Tracer</strong><span>Simulasi Jaringan</span></span>
+            <span class="cta-4-card"><strong>Captive Portal</strong><span>Web Server &amp; WiFi</span></span>
+            <span class="cta-4-card"><strong>Router ZTE</strong><span>Perangkat Jaringan</span></span>
+          </div>
+          <div class="cta-4-group">
+            <span class="cta-4-card"><strong>C/C++ (Arduino)</strong><span>Mikrokontroler</span></span>
+            <span class="cta-4-card"><strong>ESP8266 / NodeMCU</strong><span>IoT &amp; WiFi</span></span>
+            <span class="cta-4-card"><strong>RFID Reader</strong><span>Identifikasi Kartu</span></span>
+            <span class="cta-4-card"><strong>Cisco Packet Tracer</strong><span>Simulasi Jaringan</span></span>
+            <span class="cta-4-card"><strong>Captive Portal</strong><span>Web Server &amp; WiFi</span></span>
+            <span class="cta-4-card"><strong>Router ZTE</strong><span>Perangkat Jaringan</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="cta-4-center reveal-on-scroll">
+          <span class="section-eyebrow">KOLABORASI</span>
+          <h2 class="cta-4-title">Siap berdiskusi untuk pengembangan web, database, atau IoT.</h2>
+          <p class="cta-4-desc">
+            Hubungi saya untuk membahas kebutuhan Anda, berbagi masukan, atau berkolaborasi bersama.
+          </p>
+          <div class="cta-4-actions">
+            <a href="#contact" class="btn-primary magnetic" data-strength="22">
+              <span>Mulai Diskusi</span>
+              <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#skills" class="btn-secondary magnetic" data-strength="18">
+              <span>Lihat Keahlian</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat 5: Token-Locked Group Chat with Attachments -->
+    <section class="section" id="discussion">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div>
+            <span class="section-eyebrow">RUANG DISKUSI</span>
+            <h2 class="section-title">Diskusi Grup &amp; Lampiran</h2>
+          </div>
+          <span class="supabase-badge" id="chatLockBadge">
+            <span class="pulse-dot" style="background:#f59e0b;"></span>
+            <span>Terkunci • Perlu Token</span>
+          </span>
+        </div>
+
+        <div class="chat-5-shell spotlight-card reveal-on-scroll" id="chat5Shell">
+          <div class="card-spotlight" aria-hidden="true"></div>
+
+          <!-- Lock Screen -->
+          <div class="chat-lock-screen" id="chatLockScreen">
+            <div class="chat-lock-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Ruang Diskusi Terkunci</h3>
+            <p>Masukkan <strong>Token Akses</strong> yang dibuat oleh Admin untuk membuka obrolan grup dan berbagi lampiran.</p>
+
+            <form class="chat-unlock-form" id="chatUnlockForm" novalidate>
+              <div class="sp-field-row">
+                <div class="sp-field">
+                  <label for="chatUserName">Nama Anda</label>
+                  <input type="text" id="chatUserName" placeholder="Nama tampilan" required maxlength="40" />
+                </div>
+                <div class="sp-field">
+                  <label for="chatTokenInput">Token Akses</label>
+                  <input type="text" id="chatTokenInput" placeholder="Contoh: FDL-XXXX" required maxlength="60" />
+                </div>
+              </div>
+              <div class="sp-field">
+                <label for="chatRoleSelect">Masuk Sebagai Role</label>
+                <select id="chatRoleSelect" class="chat-role-select">
+                  <option value="kolaborator">Kolaborator</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-primary magnetic" id="chatUnlockBtn" data-strength="16">
+                <span>Buka Ruang Diskusi</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Unlocked Chat 5 Room -->
+          <div class="chat-5-room" id="chat5Room" hidden>
+            <div class="chat-5-header">
+              <div class="chat-5-header-left">
+                <div class="chat-msg-avatar" id="chatHeaderAvatar">--</div>
+                <div class="chat-5-room-info">
+                  <strong>Ruang Diskusi Aktif</strong>
+                  <span id="chatActiveMeta">Masuk sebagai -</span>
+                </div>
+              </div>
+              <div class="chat-5-header-actions">
+                <button type="button" class="copy-chip" id="chatRefreshBtn">Segarkan</button>
+                <button type="button" class="copy-chip" id="chatLockBtn">Kunci</button>
+              </div>
+            </div>
+
+            <div class="chat-5-messages" id="chatMessagesList">
+              <p class="empty-note">Memuat pesan...</p>
+            </div>
+
+            <div class="chat-attachment-preview" id="chatAttachmentPreview" hidden>
+              <span id="chatAttachmentLabel">file.png</span>
+              <button type="button" id="chatRemoveAttachment" aria-label="Hapus lampiran">×</button>
+            </div>
+
+            <form class="chat-5-composer" id="chatComposerForm" novalidate>
+              <label class="chat-attach-btn" title="Tambah lampiran">
+                <input type="file" id="chatFileInput" hidden accept="image/*,.pdf,.txt,.zip" />
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              </label>
+              <input type="text" id="chatMsgInput" class="chat-msg-input" placeholder="Tulis pesan diskusi..." maxlength="500" />
+              <button type="submit" class="btn-primary chat-send-btn" id="chatSendBtn">
+                <span>Kirim</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact 2 Section (Info + Real Supabase Contact Form) -->
+    <section class="section contact-section" id="contact">
+      <div id="contactLaserFlow" class="laser-flow-container" aria-hidden="true"></div>
+      <div class="container">
+        <div class="contact-card contact-2-card spotlight-card reveal-on-scroll">
+          <div class="card-spotlight" aria-hidden="true"></div>
+          <div class="contact-2-grid">
+            <div class="contact-2-info">
+              <span class="section-eyebrow">05 / KONTAK</span>
+              <h2 class="contact-title">Hubungi Saya</h2>
+              <p class="contact-desc">
+                Silakan kirim pesan melalui formulir di samping atau hubungi langsung melalui email dan tautan di bawah ini.
+              </p>
+
+              <div class="contact-info-list">
+                <div class="contact-info-item">
+                  <span class="contact-info-label">Email</span>
+                  <div class="contact-info-val-row">
+                    <a href="mailto:fadelripai@gmail.com" class="contact-info-val">fadelripai@gmail.com</a>
+                    <button type="button" class="copy-chip magnetic copy-email-btn" data-email="fadelripai@gmail.com" data-strength="12">
+                      Salin
+                    </button>
+                  </div>
+                </div>
+
+                <div class="contact-info-item">
+                  <span class="contact-info-label">Fokus</span>
+                  <span class="contact-info-val">Web (PHP, HTML, CSS, JS, MySQL) &amp; IoT (ESP8266, RFID)</span>
+                </div>
+
+                <div class="contact-info-item">
+                  <span class="contact-info-label">Status</span>
+                  <span class="contact-info-val">Tersedia untuk diskusi &amp; kolaborasi</span>
+                </div>
+              </div>
+
+              <div class="social-links">
+                <a href="https://github.com/devcraftid" target="_blank" rel="noreferrer" class="social-link magnetic" data-strength="15">GitHub ↗</a>
+                <a href="https://linkedin.com" target="_blank" rel="noreferrer" class="social-link magnetic" data-strength="15">LinkedIn ↗</a>
+              </div>
+            </div>
+
+            <form class="contact-2-form" id="contactForm" novalidate>
+              <div class="sp-field-row">
+                <div class="sp-field">
+                  <label for="cfName">Nama</label>
+                  <input type="text" id="cfName" placeholder="Nama lengkap Anda" required maxlength="80" />
+                </div>
+                <div class="sp-field">
+                  <label for="cfEmail">Email</label>
+                  <input type="email" id="cfEmail" placeholder="email@contoh.com" required maxlength="120" />
+                </div>
+              </div>
+
+              <div class="sp-field">
+                <label for="cfSubject">Subjek</label>
+                <input type="text" id="cfSubject" placeholder="Topik diskusi atau pertanyaan" maxlength="100" />
+              </div>
+
+              <div class="sp-field">
+                <label for="cfMessage">Pesan</label>
+                <textarea id="cfMessage" rows="4" placeholder="Tulis pesan Anda di sini..." required maxlength="600"></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary magnetic" id="cfSubmitBtn" data-strength="20">
+                <span>Kirim Pesan</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer footer-13">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#hero" class="nav-brand magnetic" data-strength="15">
+            <span class="brand-dot"></span>
+            <span>fadel.dev</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footerTagline">
+            Pengembangan web dengan PHP, HTML, CSS, JavaScript, dan MySQL, serta eksplorasi mikrokontroler ESP8266, RFID, dan jaringan.
+          </p>
+          <form class="footer-newsletter" id="footerNewsletter" novalidate>
+            <label for="newsletterEmail" class="sr-only">Alamat email untuk pembaruan</label>
+            <input
+              type="email"
+              id="newsletterEmail"
+              class="newsletter-input"
+              placeholder="email@contoh.com"
+              required
+              autocomplete="email"
+            />
+            <button type="submit" class="newsletter-btn magnetic" data-strength="15" data-i18n="subscribeBtn">
+              Ikuti
+            </button>
+          </form>
+        </div>
+
+        <div class="footer-sitemap">
+          <div class="footer-col">
+            <h4 class="footer-heading" data-i18n="colNav">Navigasi</h4>
+            <ul class="footer-links">
+              <li><a href="#hero" data-i18n="navHome">Beranda</a></li>
+              <li><a href="#skills" data-i18n="navSkills">Keahlian &amp; Alat</a></li>
+              <li><a href="#experience" data-i18n="navAreas">Bidang</a></li>
+              <li><a href="#contact" data-i18n="navContact">Kontak</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading" data-i18n="colStack">Teknologi</h4>
+            <ul class="footer-links">
+              <li><a href="#skills">PHP &amp; MySQL</a></li>
+              <li><a href="#skills">HTML, CSS &amp; JS</a></li>
+              <li><a href="#skills">ESP8266 &amp; RFID</a></li>
+              <li><a href="#skills">Cisco Packet Tracer</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 class="footer-heading" data-i18n="colConnect">Terhubung</h4>
+            <ul class="footer-links">
+              <li><a href="mailto:fadelripai@gmail.com">fadelripai@gmail.com</a></li>
+              <li><a href="https://github.com/devcraftid" target="_blank" rel="noreferrer">GitHub ↗</a></li>
+              <li><a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Fadel Ripai.</p>
+
+        <div class="footer-meta-controls">
+          <div class="status-pill" aria-label="Status ketersediaan">
+            <span class="pulse-dot"></span>
+            <span data-i18n="statusText">Tersedia untuk diskusi</span>
+          </div>
+
+          <div class="locale-switcher" id="localeSwitcher" role="group" aria-label="Pilih bahasa">
+            <button type="button" class="locale-btn active" data-locale="id">ID</button>
+            <button type="button" class="locale-btn" data-locale="en">EN</button>
+          </div>
+
+          <a href="#hero" class="back-to-top magnetic" data-strength="15" data-i18n="backToTop">Kembali ke atas ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <button class="modal-close magnetic" id="modalClose" type="button" aria-label="Tutup detail proyek" data-strength="15">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+      <div class="modal-meta" id="modalMeta"></div>
+      <h2 class="modal-title" id="modalTitle">Judul Proyek</h2>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-metrics" id="modalMetrics"></div>
+      <div class="modal-stack" id="modalStack"></div>
+      <div class="modal-actions">
+        <a href="#contact" class="btn-primary magnetic" id="modalDemoBtn" data-strength="20">Hubungi Saya</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth 2: Split Sign-In Modal (Supabase Auth + OAuth) -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+    <div class="modal-dialog auth-2-dialog">
+      <button class="modal-close magnetic" id="authModalClose" type="button" aria-label="Tutup jendela masuk" data-strength="15">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div class="auth-2-split">
+        <!-- Left Brand Panel -->
+        <div class="auth-2-aside">
+          <div class="nav-brand">
+            <span class="brand-dot"></span>
+            <span>fadel.dev</span>
+          </div>
+          <div class="auth-2-aside-copy">
+            <span class="section-eyebrow">AUTENTIKASI</span>
+            <h3>Selamat Datang Kembali.</h3>
+            <p>Masuk menggunakan akun Google, GitHub, atau email Anda melalui Supabase Auth.</p>
+          </div>
+          <div class="auth-2-aside-foot">
+            <img src="assets/avatar.jpg" alt="Fadel Ripai" class="auth-mini-avatar" />
+            <span>Fadel Ripai • Portofolio</span>
+          </div>
+        </div>
+
+        <!-- Right Sign-In Form Panel -->
+        <div class="auth-2-main">
+          <h2 class="auth-title" id="authTitle">Masuk ke Akun</h2>
+          <p class="auth-subtitle" id="authSubtitle">Pilih metode masuk yang Anda inginkan.</p>
+
+          <div class="auth-oauth-row">
+            <button type="button" class="auth-oauth-btn magnetic" data-provider="google" data-strength="12">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27c3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10c5.35 0 9.25-3.67 9.25-9.09c0-1.15-.15-1.81-.15-1.81Z"/>
+              </svg>
+              <span>Google</span>
+            </button>
+            <button type="button" class="auth-oauth-btn magnetic" data-provider="github" data-strength="12">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/>
+              </svg>
+              <span>GitHub</span>
+            </button>
+          </div>
+
+          <div class="auth-divider"><span>atau dengan email</span></div>
+
+          <form id="authForm" novalidate>
+            <div class="sp-field">
+              <label for="authEmail">Email</label>
+              <input type="email" id="authEmail" placeholder="email@contoh.com" required autocomplete="email" />
+            </div>
+            <div class="sp-field">
+              <label for="authPassword">Kata Sandi</label>
+              <input type="password" id="authPassword" placeholder="Minimal 6 karakter" required minlength="6" autocomplete="current-password" />
+            </div>
+
+            <button type="submit" class="btn-primary auth-submit-btn magnetic" id="authSubmitBtn" data-strength="16">
+              <span>Masuk</span>
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            <span id="authSwitchText">Belum punya akun?</span>
+            <button type="button" class="auth-switch-btn" id="authSwitchMode">Daftar</button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Detail, Like, Link & Comments Modal -->
+  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="gmTitle" hidden>
+    <div class="modal-dialog gm-dialog">
+      <button class="modal-close magnetic" id="gmClose" type="button" aria-label="Tutup detail dokumentasi" data-strength="15">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <img src="" alt="" id="gmImage" class="gm-image" />
+      <div class="gm-head">
+        <div>
+          <span class="tag" id="gmCategory">Dokumentasi</span>
+          <h2 class="modal-title" id="gmTitle" style="margin-top:8px;">Judul</h2>
+          <p class="modal-desc" id="gmSubtitle" style="margin-bottom:0;"></p>
+        </div>
+        <div class="gm-actions">
+          <button type="button" class="g8-action-btn" id="gmLikeBtn">♥ <span id="gmLikeCount">0</span></button>
+          <a href="#" target="_blank" rel="noreferrer" class="gm-link-btn" id="gmLinkBtn" hidden>Buka Link ↗</a>
+        </div>
+      </div>
+
+      <div class="gm-comments-wrap">
+        <h3 class="gm-comments-title">Komentar</h3>
+        <div class="gm-comments-list" id="gmCommentsList">
+          <p class="empty-note">Belum ada komentar.</p>
+        </div>
+
+        <p class="empty-note" id="gmCommentsDisabledNote" hidden>Komentar saat ini dinonaktifkan oleh Admin.</p>
+
+        <form class="gm-comment-form" id="gmCommentForm" novalidate>
+          <input type="text" id="gmAuthorInput" placeholder="Nama Anda" required maxlength="50" />
+          <div class="gm-comment-row">
+            <input type="text" id="gmCommentInput" placeholder="Tulis komentar..." required maxlength="300" />
+            <button type="submit" class="btn-primary" id="gmCommentSubmitBtn">Kirim</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastMessage">Email berhasil disalin!</span>
+  </div>
+
+  <script src="BellToggle.js"></script>
+  <script src="LogoLoop.js"></script>
+  <script src="LaserFlow.js"></script>
+  <script src="RibbonTrail.js"></script>
+  <script src="Lightspeed.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

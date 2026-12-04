@@ -1,0 +1,225 @@
+.nf-main {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 48px 0;
+}
+
+.nf-container {
+  max-width: 640px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Radar Sweep */
+.radar-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  margin-bottom: 28px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 72%);
+  border: 1px solid var(--border-hover);
+  overflow: hidden;
+}
+
+.radar-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed var(--border);
+  pointer-events: none;
+}
+
+.r-1 { width: 70%; height: 70%; }
+.r-2 { width: 42%; height: 42%; }
+.r-3 { width: 16%; height: 16%; }
+
+.radar-axis {
+  position: absolute;
+  background: var(--border);
+  pointer-events: none;
+}
+
+.axis-x { width: 100%; height: 1px; }
+.axis-y { height: 100%; width: 1px; }
+
+.radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(99, 102, 241, 0.38) 0deg,
+    rgba(16, 185, 129, 0.14) 36deg,
+    transparent 75deg,
+    transparent 360deg
+  );
+  animation: radarSpin 4s linear infinite;
+}
+
+@keyframes radarSpin {
+  to { transform: rotate(360deg); }
+}
+
+.radar-blip {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 10px var(--accent-2);
+  animation: blipPulse 2.6s ease-in-out infinite;
+}
+
+.blip-1 { top: 26%; left: 64%; animation-delay: 0s; }
+.blip-2 { top: 68%; left: 30%; animation-delay: 0.9s; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+.blip-3 { top: 44%; left: 78%; animation-delay: 1.7s; }
+
+@keyframes blipPulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.radar-code {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: 3.1rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+.nf-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+
+.nf-desc {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  max-width: 490px;
+  margin-bottom: 28px;
+}
+
+/* Inline Search */
+.nf-search-box {
+  width: 100%;
+  max-width: 500px;
+  margin-bottom: 28px;
+  text-align: left;
+}
+
+.nf-search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hover);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nf-search-input-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.nf-search-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.nf-kbd {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+}
+
+.nf-results {
+  list-style: none;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nf-result-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.nf-result-link:hover {
+  border-color: var(--accent);
+  transform: translateX(3px);
+}
+
+.nf-result-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.nf-empty {
+  padding: 12px;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .radar-wrap {
+    width: 180px;
+    height: 180px;
+  }
+
+  .radar-code {
+    font-size: 2.5rem;
+  }
+
+  .nf-kbd {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep,
+  .radar-blip {
+    animation: none;
+  }
+}
